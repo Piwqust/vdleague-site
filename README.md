@@ -1,23 +1,4 @@
-# Кубок Цитадели · Ваня и Дамир
+# vdleague-site
 
-Статичный трекер роста дуэта «Ваня и Дамир» в Deadlock: рейтинг и ранги, турниры вымышленной лиги, герои, разбор каждого матча и «Итоги года».
-
-**Сайт:** https://piwqust.github.io/vdleague-site/
-
-A static growth tracker for the Deadlock duo Vanya & Damir: rating and ranks, the tournaments of a fictional league, heroes, a breakdown of every match and a year recap. Russian by default, English with the RU/EN switch.
-
-## Что здесь лежит
-
-Один собранный файл `index.html` (стили, скрипты, шрифты и данные внутри), страница `404.html` (ведёт на оформленную 404 внутри сайта), карточка для соцсетей `share.jpg`, `robots.txt`, `sitemap.xml` и `.nojekyll`. Исходники живут в личном проекте, этот репозиторий только публикует результат сборки.
-
-## Что публично
-
-Время окончания, результат, длительность и номер каждого матча, выбранные герои, убийства, смерти, помощь, души и добивания, а у матчей с разбором ещё числа из него (перевес по душам, доли урона и лечения, точность). Рейтинг, ранги, турниры и итоги считаются из этого в браузере.
-
-Нет: номеров аккаунтов и ников Steam, ников и профилей других игроков, логотипов организаций, арта и текстур Valve. Названия 14 организаций настоящие, всё остальное о них вымышленное.
-
-Портреты героев страница загружает с общедоступного хранилища сообщества deadlock-api (`assets-bucket.deadlock-api.com`) без передачи адреса страницы. Это единственный сетевой запрос; его можно выключить на странице «О проекте».
-
-## Лицензии
-
-Неофициальный фан-проект, не связан с Valve. Шрифты Oswald, Russo One и Onest под SIL Open Font License 1.1, тексты лицензий в [LICENSES.md](LICENSES.md).
+A private page for two players. Everything but the door (`index.html`) is encrypted.
+Built by a script: do not edit by hand.
