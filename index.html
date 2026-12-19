@@ -105,7 +105,8 @@
     // the small file first: it tells a wrong password before the large ones are fetched
     var data = text(await open(key, "data", await load("data")));
     if (typed) { try { localStorage.setItem(KEY, hex(bits)); } catch (e) { /* asks again next time */ } }
-    var names = Object.keys(meta.files).filter(function (n) { return n !== "data"; });
+    var LATER = ["cups", "feats"];                             // the films: the page opens without them
+    var names = Object.keys(meta.files).filter(function (n) { return n !== "data" && LATER.indexOf(n) < 0; });
     var all = names.reduce(function (s, n) { return s + meta.files[n].n; }, 0), got = 0;
     tell("Загружаю клуб…");
     var packs = {};
@@ -115,7 +116,9 @@
     var core = text(packs.core), urls = {}, films = {};
     unpack(packs.own, urls);
     unpack(packs.art, urls);
-    unpack(packs.cups, films);
+    window.VD_FILMS_LATER = Promise.all(LATER.filter(function (n) { return meta.files[n]; }).map(function (n) {
+      return load(n).then(function (b) { return open(key, n, b); }).then(function (p) { unpack(p, films); });
+    })).catch(function () { /* the pictures stay */ });
     function real(x) { return String(x).replace(/@@\d+@@/g, function (m) { return urls[m] || ""; }); }
     function map(o) { var r = {}; Object.keys(o).forEach(function (k) { r[k] = typeof o[k] === "object" ? map(o[k]) : real(o[k]); }); return r; }
     var css = document.createElement("style");
